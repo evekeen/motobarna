@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MotoBarna UX Animation Sketches</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070b0c;
+        --bg-soft: #0d1416;
+        --panel: rgba(13, 20, 22, 0.9);
+        --panel-strong: rgba(7, 11, 12, 0.95);
+        --line: rgba(255, 255, 255, 0.16);
+        --line-strong: rgba(255, 255, 255, 0.32);
+        --text: #f5f7f2;
+        --muted: #b7beb8;
+        --dim: #7d8783;
+        --cone: #ff5a14;
+        --cone-soft: #ff8b38;
+        --teal: #10d5bd;
+        --telegram: #006edc;
+        --sand: #e5d4a5;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(circle at 14% 0%, rgba(255, 90, 20, 0.2), transparent 25rem),
+          radial-gradient(circle at 88% 10%, rgba(16, 213, 189, 0.13), transparent 24rem),
+          linear-gradient(180deg, #050707 0%, #0a1012 48%, #070b0c 100%);
+        color: var(--text);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.22;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: linear-gradient(180deg, #000 0%, transparent 86%);
+      }
+
+      main {
+        position: relative;
+        width: min(1320px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 42px 0 56px;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 840px;
+        margin-bottom: 12px;
+        font-size: clamp(2.6rem, 5vw, 5rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      .intro {
+        max-width: 760px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      .stamp {
+        justify-self: end;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(7, 11, 12, 0.72);
+        color: var(--sand);
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+
+      .sketch-card {
+        position: relative;
+        min-height: 390px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .sketch-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(120deg, transparent 0 44%, rgba(255, 255, 255, 0.035) 45%, transparent 46%),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 26px;
+        opacity: 0.45;
+      }
+
+      .sketch-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .span-7 {
+        grid-column: span 7;
+      }
+
+      .span-5 {
+        grid-column: span 5;
+      }
+
+      .span-6 {
+        grid-column: span 6;
+      }
+
+      .span-12 {
+        grid-column: span 12;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .card-head h2 {
+        margin: 0;
+        font-size: 1.3rem;
+        letter-spacing: 0;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 0 10px;
+        border: 1px solid rgba(255, 90, 20, 0.5);
+        border-radius: 999px;
+        color: var(--cone-soft);
+        font-size: 0.78rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .browser {
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #060909;
+      }
+
+      .browser-bar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        height: 32px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--line-strong);
+      }
+
+      .hero-frame {
+        position: relative;
+        min-height: 305px;
+        padding: 28px;
+        overflow: hidden;
+        background:
+          linear-gradient(270deg, rgba(7, 11, 12, 0.96), rgba(7, 11, 12, 0.38)),
+          linear-gradient(140deg, rgba(255, 90, 20, 0.62), transparent 34%),
+          url("../public/images/motobarna-ai-hero-golden-course.jpg");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .hero-mini-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 28px;
+        margin-bottom: 32px;
+      }
+
+      .brand-line {
+        width: 128px;
+        height: 16px;
+        background: linear-gradient(90deg, var(--cone) 28%, var(--text) 28%);
+        clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+      }
+
+      .nav-lines {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-lines span {
+        width: 46px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.34);
+      }
+
+      .hero-copy {
+        width: min(420px, 100%);
+        margin-left: auto;
+      }
+
+      .kicker-line,
+      .title-line,
+      .body-line,
+      .button-line,
+      .chip-line {
+        display: block;
+        border-radius: 8px;
+        transform-origin: left center;
+        animation: ride-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      .kicker-line {
+        width: 88px;
+        height: 11px;
+        margin-bottom: 12px;
+        background: var(--cone);
+      }
+
+      .title-line {
+        height: 34px;
+        margin-bottom: 8px;
+        background: var(--text);
+      }
+
+      .title-line.short {
+        width: 62%;
+        animation-delay: 80ms;
+      }
+
+      .body-line {
+        height: 12px;
+        margin: 10px 0;
+        background: rgba(255, 255, 255, 0.52);
+      }
+
+      .body-line:nth-of-type(4) {
+        width: 88%;
+        animation-delay: 160ms;
+      }
+
+      .body-line:nth-of-type(5) {
+        width: 72%;
+        animation-delay: 220ms;
+      }
+
+      .button-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .button-line {
+        width: 172px;
+        height: 44px;
+        background: var(--telegram);
+        box-shadow: 0 0 0 0 rgba(0, 110, 220, 0.6);
+        animation:
+          ride-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both,
+          pulse-cta 2600ms ease-in-out 1400ms infinite;
+      }
+
+      .handle-line {
+        width: 92px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--teal);
+      }
+
+      .chip-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .chip-line {
+        width: 94px;
+        height: 24px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(7, 11, 12, 0.72);
+        animation-delay: 430ms;
+      }
+
+      .callout {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .callout strong {
+        color: var(--text);
+      }
+
+      .course-stage {
+        position: relative;
+        min-height: 315px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(7, 11, 12, 0.18), rgba(7, 11, 12, 0.75)),
+          url("../public/images/motobarna-ai-course-geometry.jpg");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .course-stage svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .trace {
+        fill: none;
+        stroke: var(--teal);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 620;
+        stroke-dashoffset: 620;
+        filter: drop-shadow(0 0 12px rgba(16, 213, 189, 0.7));
+        animation: draw-trace 2600ms cubic-bezier(0.2, 0.75, 0.2, 1) infinite alternate;
+      }
+
+      .cone-dot {
+        fill: var(--cone);
+        stroke: rgba(255, 255, 255, 0.85);
+        stroke-width: 2;
+        filter: drop-shadow(0 0 10px rgba(255, 90, 20, 0.65));
+      }
+
+      .note-pin {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        max-width: 215px;
+        padding: 12px;
+        border: 1px solid rgba(16, 213, 189, 0.45);
+        border-radius: 8px;
+        background: rgba(7, 11, 12, 0.76);
+        color: var(--text);
+        font-size: 0.9rem;
+        line-height: 1.35;
+      }
+
+      .timeline-sketch {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-top: 28px;
+        padding-top: 34px;
+      }
+
+      .timeline-sketch::before {
+        content: "";
+        position: absolute;
+        top: 46px;
+        left: 6%;
+        right: 6%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--cone), var(--teal), var(--sand));
+        box-shadow: 0 0 18px rgba(16, 213, 189, 0.35);
+      }
+
+      .step-card {
+        position: relative;
+        min-height: 160px;
+        padding: 44px 12px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(7, 11, 12, 0.72);
+      }
+
+      .step-card:nth-child(even) {
+        transform: translateY(18px);
+      }
+
+      .step-number {
+        position: absolute;
+        top: -2px;
+        left: 12px;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--teal);
+        border-radius: 50%;
+        background: var(--panel-strong);
+        color: var(--teal);
+        font-weight: 900;
+      }
+
+      .step-title {
+        height: 12px;
+        width: 78%;
+        margin-bottom: 14px;
+        border-radius: 999px;
+        background: var(--sand);
+      }
+
+      .step-copy {
+        height: 9px;
+        margin-bottom: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .phone-wrap {
+        display: grid;
+        place-items: center;
+      }
+
+      .phone {
+        width: min(310px, 100%);
+        min-height: 520px;
+        padding: 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 28px;
+        background: #050707;
+        box-shadow: 0 22px 56px rgba(0, 0, 0, 0.45);
+      }
+
+      .phone-screen {
+        position: relative;
+        min-height: 490px;
+        border-radius: 20px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(7, 11, 12, 0.52), rgba(7, 11, 12, 0.96)),
+          url("../public/images/motobarna-ai-hero-golden-course.jpg");
+        background-position: 35% center;
+        background-size: cover;
+      }
+
+      .mobile-header {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px;
+        background: rgba(7, 11, 12, 0.72);
+        backdrop-filter: blur(12px);
+      }
+
+      .mobile-brand {
+        width: 96px;
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--cone) 38%, var(--text) 38%);
+      }
+
+      .lang {
+        width: 34px;
+        height: 22px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      .mobile-nav {
+        display: flex;
+        gap: 8px;
+        overflow: hidden;
+        padding: 10px 14px;
+        background: rgba(7, 11, 12, 0.58);
+      }
+
+      .mobile-nav span {
+        flex: 0 0 auto;
+        width: 74px;
+        height: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .phone-copy {
+        padding: 58px 18px 0;
+      }
+
+      .phone-copy .title-line {
+        height: 30px;
+      }
+
+      .sticky-cta {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        display: grid;
+        place-items: center;
+        height: 54px;
+        border-radius: 8px;
+        background: var(--telegram);
+        box-shadow: 0 18px 46px rgba(22, 136, 248, 0.42);
+        color: white;
+        font-weight: 900;
+      }
+
+      .sticky-cta::before {
+        content: "Get Sunday pin";
+      }
+
+      .proof-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 12px;
+      }
+
+      .proof-photo {
+        position: relative;
+        min-height: 280px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, transparent, rgba(7, 11, 12, 0.86)),
+          url("../public/images/motobarna-gymkhana.png");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .proof-photo::after {
+        content: "photo lift + label slide";
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(7, 11, 12, 0.72);
+        color: var(--text);
+        font-weight: 900;
+      }
+
+      .proof-stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .video-poster,
+      .faq-open {
+        min-height: 134px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(7, 11, 12, 0.72);
+      }
+
+      .video-poster {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background:
+          linear-gradient(180deg, rgba(7, 11, 12, 0.1), rgba(7, 11, 12, 0.76)),
+          url("../public/images/motobarna-trip.jpg");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .play {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--telegram);
+        box-shadow: 0 0 0 10px rgba(0, 110, 220, 0.18);
+      }
+
+      .play::before {
+        content: "";
+        width: 0;
+        height: 0;
+        margin-left: 5px;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 16px solid white;
+      }
+
+      .faq-open {
+        padding: 14px;
+      }
+
+      .faq-line {
+        height: 12px;
+        margin-bottom: 12px;
+        border-radius: 999px;
+        background: var(--text);
+      }
+
+      .faq-line.answer {
+        width: 82%;
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .priority {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+
+      .priority-item {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(7, 11, 12, 0.68);
+      }
+
+      .priority-item b {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--cone-soft);
+      }
+
+      .priority-item span {
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      @keyframes ride-in {
+        from {
+          opacity: 0;
+          transform: translateY(18px) skewX(-3deg);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) skewX(0);
+        }
+      }
+
+      @keyframes pulse-cta {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 110, 220, 0.55);
+        }
+
+        46% {
+          box-shadow: 0 0 0 12px rgba(0, 110, 220, 0);
+        }
+      }
+
+      @keyframes draw-trace {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @media (max-width: 980px) {
+        header {
+          grid-template-columns: 1fr;
+        }
+
+        .stamp {
+          justify-self: start;
+        }
+
+        .span-7,
+        .span-5,
+        .span-6,
+        .span-12 {
+          grid-column: span 12;
+        }
+
+        .timeline-sketch,
+        .priority {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline-sketch::before {
+          left: 28px;
+          right: auto;
+          top: 34px;
+          bottom: 0;
+          width: 3px;
+          height: auto;
+        }
+
+        .step-card:nth-child(even) {
+          transform: none;
+        }
+
+        .proof-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>MotoBarna UX animation sketches</h1>
+          <p class="intro">
+            Rough concepts for a polished motion pass: clearer CTA intent, a more kinetic hero,
+            scroll reveals, a gymkhana route trace, mobile orientation, and richer proof sections.
+          </p>
+        </div>
+        <div class="stamp">Sketch board</div>
+      </header>
+
+      <section class="board" aria-label="UX animation sketch concepts">
+        <article class="sketch-card span-7">
+          <div class="card-head">
+            <h2>1. Hero ride-in choreography</h2>
+            <span class="tag">High impact</span>
+          </div>
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <div class="hero-frame">
+              <div class="hero-mini-header">
+                <span class="brand-line"></span>
+                <span class="nav-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+              </div>
+              <div class="hero-copy">
+                <span class="kicker-line"></span>
+                <span class="title-line"></span>
+                <span class="title-line short"></span>
+                <span class="body-line"></span>
+                <span class="body-line"></span>
+                <div class="button-row">
+                  <span class="button-line"></span>
+                  <span class="handle-line"></span>
+                </div>
+                <div class="chip-row">
+                  <span class="chip-line"></span>
+                  <span class="chip-line"></span>
+                  <span class="chip-line"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="callout">
+            <strong>Motion idea:</strong> hero copy arrives in staggered beats, CTA gets a restrained
+            brake-light pulse, and the image settles by 2 to 3 percent.
+          </p>
+        </article>
+
+        <article class="sketch-card span-5">
+          <div class="card-head">
+            <h2>2. Gymkhana route trace</h2>
+            <span class="tag">On brand</span>
+          </div>
+          <div class="course-stage">
+            <svg viewBox="0 0 520 315" role="img" aria-label="Stylized animated route trace">
+              <path
+                class="trace"
+                d="M56 232 C116 176, 88 98, 154 86 C214 74, 212 154, 166 158 C111 163, 108 250, 204 238 C283 229, 268 89, 340 84 C420 78, 430 176, 366 184 C306 192, 312 247, 450 231"
+              />
+              <circle class="cone-dot" cx="154" cy="86" r="10" />
+              <circle class="cone-dot" cx="204" cy="238" r="10" />
+              <circle class="cone-dot" cx="340" cy="84" r="10" />
+              <circle class="cone-dot" cx="450" cy="231" r="10" />
+            </svg>
+            <div class="note-pin">
+              Draws when Practice appears. Safer as a stylized overlay than exact map alignment.
+            </div>
+          </div>
+          <p class="callout">
+            Shows the page teaching the sport visually: line choice, cones, flow, repeat attempts.
+          </p>
+        </article>
+
+        <article class="sketch-card span-7">
+          <div class="card-head">
+            <h2>3. Sunday ritual as a route</h2>
+            <span class="tag">Low risk</span>
+          </div>
+          <div class="timeline-sketch">
+            <div class="step-card">
+              <span class="step-number">1</span>
+              <div class="step-title"></div>
+              <div class="step-copy"></div>
+              <div class="step-copy"></div>
+            </div>
+            <div class="step-card">
+              <span class="step-number">2</span>
+              <div class="step-title"></div>
+              <div class="step-copy"></div>
+              <div class="step-copy"></div>
+            </div>
+            <div class="step-card">
+              <span class="step-number">3</span>
+              <div class="step-title"></div>
+              <div class="step-copy"></div>
+              <div class="step-copy"></div>
+            </div>
+            <div class="step-card">
+              <span class="step-number">4</span>
+              <div class="step-title"></div>
+              <div class="step-copy"></div>
+              <div class="step-copy"></div>
+            </div>
+            <div class="step-card">
+              <span class="step-number">5</span>
+              <div class="step-title"></div>
+              <div class="step-copy"></div>
+              <div class="step-copy"></div>
+            </div>
+          </div>
+          <p class="callout">
+            Connects Arrive -> Walk layout -> Ride runs -> Compare lines -> Hang out into one
+            scannable journey.
+          </p>
+        </article>
+
+        <article class="sketch-card span-5">
+          <div class="card-head">
+            <h2>4. Mobile orientation</h2>
+            <span class="tag">Conversion</span>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="mobile-header">
+                  <span class="mobile-brand"></span>
+                  <span class="lang"></span>
+                </div>
+                <div class="mobile-nav">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="phone-copy">
+                  <span class="kicker-line"></span>
+                  <span class="title-line"></span>
+                  <span class="title-line short"></span>
+                  <span class="body-line"></span>
+                  <span class="body-line"></span>
+                </div>
+                <div class="sticky-cta"></div>
+              </div>
+            </div>
+          </div>
+          <p class="callout">
+            Adds a compact mobile section nav while the sticky CTA switches to meeting-pin language.
+          </p>
+        </article>
+
+        <article class="sketch-card span-6">
+          <div class="card-head">
+            <h2>5. Proof section polish</h2>
+            <span class="tag">Tactile</span>
+          </div>
+          <div class="proof-grid">
+            <div class="proof-photo"></div>
+            <div class="proof-stack">
+              <div class="video-poster">
+                <span class="play"></span>
+              </div>
+              <div class="faq-open">
+                <div class="faq-line"></div>
+                <div class="faq-line answer"></div>
+                <div class="faq-line answer" style="width: 68%"></div>
+              </div>
+            </div>
+          </div>
+          <p class="callout">
+            Photo hover/tap zoom, click-to-load video posters, and FAQ open-state polish make the
+            lower page feel intentionally finished.
+          </p>
+        </article>
+
+        <article class="sketch-card span-6">
+          <div class="card-head">
+            <h2>Recommended implementation order</h2>
+            <span class="tag">Bundle</span>
+          </div>
+          <div class="priority">
+            <div class="priority-item">
+              <b>01</b>
+              <span>CTA copy: get the meeting pin.</span>
+            </div>
+            <div class="priority-item">
+              <b>02</b>
+              <span>Hero entrance and CTA pulse.</span>
+            </div>
+            <div class="priority-item">
+              <b>03</b>
+              <span>Reusable scroll reveal observer.</span>
+            </div>
+            <div class="priority-item">
+              <b>04</b>
+              <span>Course trace and route timeline.</span>
+            </div>
+            <div class="priority-item">
+              <b>05</b>
+              <span>Mobile nav, gallery, video, FAQ polish.</span>
+            </div>
+          </div>
+          <p class="callout">
+            The full bundle stays static-site friendly: CSS transforms, IntersectionObserver, and a
+            small vanilla interaction script.
+          </p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

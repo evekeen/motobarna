@@ -12,6 +12,7 @@ const otherLocale: Locale = locale === "en" ? "ru" : "en";
 const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   ...video,
   embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+  posterUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
 }));
 ---
 
@@ -21,10 +22,10 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
     <span>Moto<span>Barna</span></span>
   </a>
   <nav class="desktop-nav" aria-label="Page sections">
-    <a href="#practice">{page.nav.practice}</a>
-    <a href="#community">{page.nav.community}</a>
-    <a href="#trips">{page.nav.trips}</a>
-    <a href="#faq">{page.nav.faq}</a>
+    <a href="#practice" data-section-link="practice">{page.nav.practice}</a>
+    <a href="#community" data-section-link="community">{page.nav.community}</a>
+    <a href="#trips" data-section-link="trips">{page.nav.trips}</a>
+    <a href="#faq" data-section-link="faq">{page.nav.faq}</a>
   </nav>
   <div class="header-actions">
     <a class="language-link" href={localePaths[otherLocale]} hreflang={otherLocale}>
@@ -41,6 +42,13 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
     </a>
   </div>
 </header>
+
+<nav class="mobile-section-nav" aria-label="Page sections">
+  <a href="#practice" data-section-link="practice">{page.nav.practice}</a>
+  <a href="#community" data-section-link="community">{page.nav.community}</a>
+  <a href="#trips" data-section-link="trips">{page.nav.trips}</a>
+  <a href="#faq" data-section-link="faq">{page.nav.faq}</a>
+</nav>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
@@ -78,8 +86,8 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section class="quick-strip" aria-label="Quick facts">
-    {page.hero.stats.map((stat) => (
-      <article>
+    {page.hero.stats.map((stat, index) => (
+      <article data-reveal style={`--reveal-delay: ${index * 80}ms`}>
         <strong>{stat.value}</strong>
         <span>{stat.label}</span>
       </article>
@@ -87,13 +95,13 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section class="section pillars" aria-labelledby="pillars-title">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <p class="kicker">{page.pillars.kicker}</p>
       <h2 id="pillars-title">{page.pillars.title}</h2>
     </div>
     <div class="pillar-grid">
       {page.pillars.items.map((item, index) => (
-        <article class="panel pillar">
+        <article class="panel pillar" data-reveal style={`--reveal-delay: ${index * 90}ms`}>
           <span class="index">0{index + 1}</span>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
@@ -103,7 +111,7 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section id="practice" class="section split" data-track-section="motogymkhana" aria-labelledby="gymkhana-title">
-    <div class="section-copy">
+    <div class="section-copy" data-reveal>
       <p class="kicker">{page.gymkhana.kicker}</p>
       <h2 id="gymkhana-title">{page.gymkhana.title}</h2>
       <p>{page.gymkhana.body}</p>
@@ -112,20 +120,33 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
       </ul>
     </div>
     <div class="gymkhana-media-stack">
-      <figure class="course-concept panel">
+      <figure class="course-concept panel" data-reveal style="--reveal-delay: 120ms">
         <div class="course-concept-frame">
           <img
-            src="/images/motobarna-ai-course-geometry.jpg"
+            src="/images/motobarna-figure-eight-practice.jpg"
             alt={page.gymkhana.courseVisual.alt}
-            width="1200"
-            height="1200"
+            width="1586"
+            height="992"
             loading="lazy"
             decoding="async"
           />
+          <svg class="course-trace" viewBox="0 0 1000 625" aria-hidden="true" focusable="false">
+            <path
+              id="figure-eight-motion-path"
+              class="figure-eight-guide"
+              pathLength="1000"
+              d="M502 300 C316 244, 326 70, 502 70 C678 70, 688 244, 502 300 C316 356, 326 530, 502 530 C678 530, 688 356, 502 300"
+            />
+            <path
+              class="figure-eight-runner"
+              pathLength="1000"
+              d="M502 300 C316 244, 326 70, 502 70 C678 70, 688 244, 502 300 C316 356, 326 530, 502 530 C678 530, 688 356, 502 300"
+            />
+          </svg>
         </div>
         <figcaption>{page.gymkhana.courseVisual.caption}</figcaption>
       </figure>
-      <figure class="course-board panel">
+      <figure class="course-board panel" data-reveal style="--reveal-delay: 220ms">
         <div class="course-map-frame">
           <img
             src="/images/gymkhana-gp-2025-stage-1-map.jpg"
@@ -144,14 +165,14 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section id="community" class="section ritual" data-track-section="sunday_community" aria-labelledby="sunday-title">
-    <div class="section-heading narrow">
+    <div class="section-heading narrow" data-reveal>
       <p class="kicker">{page.sunday.kicker}</p>
       <h2 id="sunday-title">{page.sunday.title}</h2>
       <p>{page.sunday.body}</p>
     </div>
     <div class="timeline">
       {page.sunday.steps.map((step, index) => (
-        <article class="timeline-step">
+        <article class="timeline-step" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
           <span>{index + 1}</span>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
@@ -161,14 +182,14 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section class="section gallery" aria-labelledby="gallery-title">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <p class="kicker">{page.gallery.kicker}</p>
       <h2 id="gallery-title">{page.gallery.title}</h2>
       <p>{page.gallery.body}</p>
     </div>
     <div class="photo-grid">
       {page.gallery.photos.map((photo, index) => (
-        <figure class={`photo-slot photo-${index + 1}`}>
+        <figure class={`photo-slot photo-${index + 1}`} data-reveal style={`--reveal-delay: ${index * 100}ms`}>
           <div>
             <img
               src={photo.src}
@@ -187,14 +208,14 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section id="trips" class="section trips" data-track-section="trips" aria-labelledby="trips-title">
-    <div class="section-copy">
+    <div class="section-copy" data-reveal>
       <p class="kicker">{page.trips.kicker}</p>
       <h2 id="trips-title">{page.trips.title}</h2>
       <p>{page.trips.body}</p>
     </div>
     <div class="route-grid">
-      {page.trips.routes.map((route) => (
-        <article class="route-card">
+      {page.trips.routes.map((route, index) => (
+        <article class="route-card" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
           <h3>{route.name}</h3>
           <p>{route.text}</p>
         </article>
@@ -203,21 +224,30 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section class="section videos" aria-labelledby="videos-title">
-    <div class="section-heading narrow">
+    <div class="section-heading narrow" data-reveal>
       <p class="kicker">{page.videos.kicker}</p>
       <h2 id="videos-title">{page.videos.title}</h2>
       <p>{page.videos.body}</p>
     </div>
     <div class="video-grid">
       {videoEmbeds.map((video, index) => (
-        <article class="video-card">
-          <iframe
-            src={video.embedUrl}
-            title={page.videos.titles[index]}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; compute-pressure; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
+        <article
+          class="video-card"
+          data-reveal
+          style={`--reveal-delay: ${index * 110}ms`}
+          data-video-card
+        >
+          <button
+            class="video-poster"
+            type="button"
+            data-video-trigger
+            data-video-src={video.embedUrl}
+            data-video-title={page.videos.titles[index]}
+            aria-label={`Play ${page.videos.titles[index]}`}
+          >
+            <img src={video.posterUrl} alt="" loading="lazy" width="480" height="360" decoding="async" />
+            <span class="play-button" aria-hidden="true"></span>
+          </button>
           <a href={video.url}>{video.url}</a>
         </article>
       ))}
@@ -225,14 +255,14 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section class="section new-here" aria-labelledby="new-here-title">
-    <div class="panel info-panel">
+    <div class="panel info-panel" data-reveal>
       <h2 id="new-here-title">{page.newHere.title}</h2>
       <p>{page.newHere.body}</p>
       <ul class="check-list">
         {page.newHere.items.map((item) => <li>{item}</li>)}
       </ul>
     </div>
-    <div class="panel telegram-panel">
+    <div class="panel telegram-panel" data-reveal style="--reveal-delay: 120ms">
       <h2>{page.finalCta.title}</h2>
       <p>{page.finalCta.body}</p>
       <div class="telegram-points">
@@ -251,13 +281,13 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   </section>
 
   <section id="faq" class="section faq" aria-labelledby="faq-title">
-    <div class="section-heading narrow">
+    <div class="section-heading narrow" data-reveal>
       <p class="kicker">{page.faq.kicker}</p>
       <h2 id="faq-title">{page.faq.title}</h2>
     </div>
     <div class="faq-list">
-      {page.faq.items.map((item) => (
-        <details>
+      {page.faq.items.map((item, index) => (
+        <details data-reveal style={`--reveal-delay: ${index * 70}ms`}>
           <summary>{item.question}</summary>
           <p>{item.answer}</p>
         </details>

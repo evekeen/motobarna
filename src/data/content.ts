@@ -103,8 +103,8 @@ export const content: Record<Locale, LandingContent> = {
       faq: "FAQ",
     },
     cta: {
-      label: "Join Telegram",
-      ariaLabel: "Join MotoBarna Telegram group",
+      label: "Get Sunday pin",
+      ariaLabel: "Get MotoBarna meeting pin in Telegram",
     },
     hero: {
       eyebrow: "MotoBarna",
@@ -163,8 +163,8 @@ export const content: Record<Locale, LandingContent> = {
         sourceUrl: "https://gymkhana-cup.com/competitions/special-stage?id=39",
       },
       courseVisual: {
-        alt: "MotoGymkhana rider seen from above riding through a technical cone course in a parking lot",
-        caption: "Course geometry, line choice, and repeated attempts are the point.",
+        alt: "MotoGymkhana rider seen from above practicing a vertical figure-eight drill around one blue cone and one red cone",
+        caption: "A two-cone figure eight makes line choice, balance, and repeated attempts visible.",
       },
     },
     sunday: {
@@ -314,8 +314,8 @@ export const content: Record<Locale, LandingContent> = {
       faq: "FAQ",
     },
     cta: {
-      label: "В Telegram",
-      ariaLabel: "Присоединиться к Telegram-группе MotoBarna",
+      label: "Получить точку",
+      ariaLabel: "Получить точку встречи MotoBarna в Telegram",
     },
     hero: {
       eyebrow: "MotoBarna",
@@ -374,8 +374,8 @@ export const content: Record<Locale, LandingContent> = {
         sourceUrl: "https://gymkhana-cup.com/competitions/special-stage?id=39",
       },
       courseVisual: {
-        alt: "Райдер мотоджимханы сверху едет техническую конусную трассу на парковке",
-        caption: "Геометрия трассы, траектория и повторные попытки — в этом суть.",
+        alt: "Райдер мотоджимханы сверху тренирует вертикальную восьмерку вокруг синего и красного конуса",
+        caption: "Восьмерка из двух конусов хорошо показывает траекторию, баланс и повторные попытки.",
       },
     },
     sunday: {

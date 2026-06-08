@@ -6,6 +6,14 @@ let initialized = false;
 let loading: Promise<MixpanelClient | null> | null = null;
 let client: MixpanelClient | null = null;
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+if (typeof window !== "undefined" && !prefersReducedMotion()) {
+  document.documentElement.classList.add("motion-ready");
+}
+
 async function initMixpanel() {
   if (initialized) return client;
   if (loading) return loading;
@@ -61,6 +69,33 @@ function configureTelegramTargets() {
   });
 }
 
+function observeReveals() {
+  const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  if (reveals.length === 0) return;
+
+  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+    reveals.forEach((reveal) => reveal.classList.add("is-revealed"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      rootMargin: "0px 0px -10% 0px",
+      threshold: 0.16,
+    },
+  );
+
+  reveals.forEach((reveal) => observer.observe(reveal));
+}
+
 function bindTelegramCtas() {
   const ctas = document.querySelectorAll<HTMLAnchorElement>("[data-telegram-cta]");
 
@@ -78,6 +113,49 @@ function bindTelegramCtas() {
       }
     });
   });
+}
+
+function observeActiveNav() {
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-section-link]");
+  if (links.length === 0 || !("IntersectionObserver" in window)) return;
+
+  const sections = Array.from(links)
+    .map((link) => link.dataset.sectionLink)
+    .filter((id): id is string => Boolean(id))
+    .filter((id, index, ids) => ids.indexOf(id) === index)
+    .map((id) => document.getElementById(id))
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  const setActive = (id: string) => {
+    links.forEach((link) => {
+      const isActive = link.dataset.sectionLink === id;
+      link.classList.toggle("is-active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (visible?.target.id) {
+        setActive(visible.target.id);
+      }
+    },
+    {
+      rootMargin: "-30% 0px -52% 0px",
+      threshold: [0.08, 0.2, 0.45],
+    },
+  );
+
+  sections.forEach((section) => observer.observe(section));
 }
 
 function observeSections() {
@@ -119,10 +197,46 @@ function configureStickyCta() {
   observer.observe(hero);
 }
 
+function bindVideoCards() {
+  const triggers = document.querySelectorAll<HTMLButtonElement>("[data-video-trigger]");
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener(
+      "click",
+      () => {
+        const src = trigger.dataset.videoSrc;
+        const title = trigger.dataset.videoTitle ?? "MotoBarna video";
+        const card = trigger.closest<HTMLElement>("[data-video-card]");
+        if (!src || !card) return;
+
+        const iframe = document.createElement("iframe");
+        iframe.src = `${src}${src.includes("?") ? "&" : "?"}autoplay=1`;
+        iframe.title = title;
+        iframe.loading = "lazy";
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; compute-pressure; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+
+        card.classList.add("is-playing");
+        trigger.replaceWith(iframe);
+        void track("video_play_click", { title });
+      },
+      { once: true },
+    );
+  });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
+  window.requestAnimationFrame(() => {
+    document.body.classList.add("is-loaded");
+  });
+
   configureTelegramTargets();
   bindTelegramCtas();
+  bindVideoCards();
   configureStickyCta();
+  observeReveals();
+  observeActiveNav();
   observeSections();
 
   window.setTimeout(() => {
