@@ -177,6 +177,7 @@ summary:focus-visible {
   box-shadow: 0 12px 32px rgba(255, 90, 20, 0.32);
   color: white;
   font-weight: 850;
+  line-height: 1;
   text-decoration: none;
 }
 
@@ -192,12 +193,50 @@ summary:focus-visible {
   font-size: 0.92rem;
 }
 
+.button-rotating {
+  --cta-label-width: 12.8rem;
+}
+
+.button-small.button-rotating {
+  --cta-label-width: 10.75rem;
+}
+
+.cta-label-rotator {
+  width: var(--cta-label-width);
+  height: 1.25em;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cta-label-stack {
+  display: grid;
+  grid-template-rows: repeat(2, 1.25em);
+  animation: cta-label-swap 7.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: transform;
+}
+
+.cta-label-stack span {
+  height: 1.25em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
 .plane {
   width: 1.05rem;
   height: 1.05rem;
   display: inline-block;
   background: currentColor;
   clip-path: polygon(0 46%, 100% 0, 64% 100%, 42% 60%);
+}
+
+.button:hover .cta-label-stack,
+.button:focus-visible .cta-label-stack,
+.sticky-telegram:hover .cta-label-stack,
+.sticky-telegram:focus-visible .cta-label-stack {
+  animation-play-state: paused;
 }
 
 .hero {
@@ -850,6 +889,22 @@ details p {
   display: none;
 }
 
+@keyframes cta-label-swap {
+  0%,
+  42% {
+    transform: translateY(0);
+  }
+
+  50%,
+  92% {
+    transform: translateY(-1.25em);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 960px) {
   .desktop-nav {
     display: none;
@@ -942,6 +997,7 @@ details p {
   }
 
   .sticky-telegram {
+    --cta-label-width: min(12.8rem, calc(100vw - 7rem));
     position: fixed;
     z-index: 50;
     left: 0.75rem;
@@ -987,5 +1043,13 @@ details p {
 
   .course-line-svg .gate {
     opacity: 1;
+  }
+
+  .cta-label-stack {
+    animation: none !important;
+  }
+
+  .cta-label-stack span + span {
+    display: none;
   }
 }

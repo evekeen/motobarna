@@ -15,6 +15,7 @@ export type LandingContent = {
   };
   cta: {
     label: string;
+    alternateLabel: string;
     ariaLabel: string;
   };
   hero: {
@@ -94,7 +95,7 @@ export const content: Record<Locale, LandingContent> = {
     seo: {
       title: "MotoBarna | MotoGymkhana and Motorcycle Community in Barcelona",
       description:
-        "Join MotoBarna, a Barcelona MotoGymkhana and motorcycle community for Sunday cone courses, parking-lot hangs, and weekend rides around Catalunya.",
+        "Join MotoBarna, a Barcelona community of riders for MotoGymkhana Sundays, bike chat, coffee, and relaxed road trips around Catalunya.",
     },
     nav: {
       practice: "Practice",
@@ -103,16 +104,17 @@ export const content: Record<Locale, LandingContent> = {
       faq: "FAQ",
     },
     cta: {
-      label: "Join Telegram",
-      ariaLabel: "Join MotoBarna Telegram group",
+      label: "Get meeting pin",
+      alternateLabel: "Join rider community",
+      ariaLabel: "Join MotoBarna Telegram to get the meeting pin and meet the rider community",
     },
     hero: {
       eyebrow: "MotoBarna",
       title: "MotoGymkhana in Barcelona",
       lead:
-        "Timed cone runs, Sunday parking-lot hangs, and motorcycle trips around Barcelona and Catalunya.",
+        "A Barcelona community of riders: Sunday cone practice, bike chat, coffee, and relaxed road trips around Catalunya.",
       note:
-        "Join the Telegram group to get the meeting pin, course maps, Sunday details, and ride plans.",
+        "Telegram is where we share the meeting pin, course maps, Sunday details, ride plans, and the everyday rider chat.",
       chips: [
         "Every Sunday",
         "Meeting pin in Telegram",
@@ -314,16 +316,17 @@ export const content: Record<Locale, LandingContent> = {
       faq: "FAQ",
     },
     cta: {
-      label: "В Telegram",
-      ariaLabel: "Присоединиться к Telegram-группе MotoBarna",
+      label: "Получить точку",
+      alternateLabel: "Войти в чат райдеров",
+      ariaLabel: "Вступить в Telegram MotoBarna, получить точку встречи и познакомиться с комьюнити райдеров",
     },
     hero: {
       eyebrow: "MotoBarna",
       title: "Мотоджимхана в Барселоне",
       lead:
-        "Заезды на время по конусам, воскресные встречи на парковке и мотопоездки вокруг Барселоны и Каталонии.",
+        "MotoBarna — сообщество райдеров в Барселоне: воскресная мотоджимхана, разговоры про мото, кофе и спокойные поездки по Каталонии.",
       note:
-        "В Telegram мы публикуем точку встречи, схемы трасс, детали воскресенья и планы поездок.",
+        "В Telegram публикуем точку встречи, схемы трасс, детали воскресенья, планы поездок и живой чат райдеров.",
       chips: [
         "Каждое воскресенье",
         "Точка встречи в Telegram",
