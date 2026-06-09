@@ -9,6 +9,7 @@ type Props = {
 
 const { page, locale } = Astro.props;
 const otherLocale: Locale = locale === "en" ? "ru" : "en";
+const ctaLabels = [page.cta.label, page.cta.alternateLabel];
 const videoEmbeds = SITE.youtubeVideos.map((video) => ({
   ...video,
   embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
@@ -41,13 +42,17 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
       </a>
     </div>
     <a
-      class="button button-small"
+      class="button button-small button-rotating"
       href={SITE.telegramUrl}
       aria-label={page.cta.ariaLabel}
       data-telegram-cta="header"
     >
       <span class="plane" aria-hidden="true"></span>
-      {page.cta.label}
+      <span class="cta-label-rotator" aria-hidden="true">
+        <span class="cta-label-stack">
+          {ctaLabels.map((label) => <span>{label}</span>)}
+        </span>
+      </span>
     </a>
   </div>
 </header>
@@ -71,13 +76,17 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
       <p class="hero-note">{page.hero.note}</p>
       <div class="hero-actions">
         <a
-          class="button button-primary"
+          class="button button-primary button-rotating"
           href={SITE.telegramUrl}
           aria-label={page.cta.ariaLabel}
           data-telegram-cta="hero"
         >
           <span class="plane" aria-hidden="true"></span>
-          {page.cta.label}
+          <span class="cta-label-rotator" aria-hidden="true">
+            <span class="cta-label-stack">
+              {ctaLabels.map((label) => <span>{label}</span>)}
+            </span>
+          </span>
         </a>
         <span class="handle">{SITE.telegramHandle}</span>
       </div>
@@ -275,13 +284,17 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
         {page.finalCta.points.map((point) => <span>{point}</span>)}
       </div>
       <a
-        class="button button-primary"
+        class="button button-primary button-rotating"
         href={SITE.telegramUrl}
         aria-label={page.cta.ariaLabel}
         data-telegram-cta="final"
       >
         <span class="plane" aria-hidden="true"></span>
-        {page.cta.label}
+        <span class="cta-label-rotator" aria-hidden="true">
+          <span class="cta-label-stack">
+            {ctaLabels.map((label) => <span>{label}</span>)}
+          </span>
+        </span>
       </a>
     </div>
   </section>
@@ -303,13 +316,17 @@ const videoEmbeds = SITE.youtubeVideos.map((video) => ({
 </main>
 
 <a
-  class="sticky-telegram"
+  class="sticky-telegram button-rotating"
   href={SITE.telegramUrl}
   aria-label={page.cta.ariaLabel}
   data-telegram-cta="sticky"
 >
   <span class="plane" aria-hidden="true"></span>
-  {page.cta.label}
+  <span class="cta-label-rotator" aria-hidden="true">
+    <span class="cta-label-stack">
+      {ctaLabels.map((label) => <span>{label}</span>)}
+    </span>
+  </span>
 </a>
 
 <script>
